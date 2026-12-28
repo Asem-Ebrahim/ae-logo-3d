@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vault, a reverse engineering game</title>
+<meta name="description" content="Read the assembly code, work out the digits and open the vault.">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body class="game">
+<canvas id="scene" tabindex="-1"></canvas>
+<header><a class="brand" href="./#play" aria-label="Back to the site"><img src="mark.svg" alt="" width="59" height="26"></a>
+  <div class="bar"><span class="stat">Lock<b id="level"></b></span><span class="stat">Runs left<b id="tries"></b></span><button class="plain" id="mute" type="button"></button></div>
+</header>
+<main>
+  <div id="panel">
+    <ol id="code" aria-label="Program"></ol>
+    <div id="dials"></div>
+    <div><button class="button" id="run" type="button"><span>Run</span></button><button class="button blue" id="hint" type="button"><span>Hint</span></button></div>
+    <p id="say" role="status"></p>
+  </div>
+  <div id="card" role="dialog" aria-modal="true" aria-labelledby="title" hidden><div>
+    <h1 id="title"></h1><p id="text"></p>
+    <button class="button" id="go" type="button"><span></span></button>
+  </div></div>
+</main>
+<script type="module" src="vault.js"></script>
+</body>
+</html>

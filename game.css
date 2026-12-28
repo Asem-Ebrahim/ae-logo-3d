@@ -1,0 +1,23 @@
+.game { height: 100svh; overflow: hidden; }
+.game #scene { touch-action: none; outline: none; }
+.game header { gap: 20px; }
+.game header .bar { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 32px); }
+.stat { color: var(--soft); font-size: 14px; white-space: nowrap; } .stat b { color: #fff; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; margin-left: 6px; }
+.plain { background: none; border: 0; padding: 10px 0; color: var(--soft); font: 400 14px Archivo, sans-serif; cursor: pointer; white-space: nowrap; } .plain:hover { color: #fff; }
+#lives { display: flex; gap: 3px; } #lives i { width: 22px; height: 14px; background: #2a324a; clip-path: polygon(0 0, 60% 0, 100% 100%, 40% 100%); } #lives i.on { background: var(--blue); }
+#card { position: fixed; z-index: 5; inset: 0; display: grid; place-items: center; padding: 24px; background: rgb(5 7 13 / .74); } #card[hidden] { display: none; }
+#card > div { width: min(100%, 35rem); } #card h1, #card h2 { font-size: clamp(32px, 5vw, 54px); line-height: 1.08; max-width: none; margin-bottom: 16px; } #card p { margin-bottom: 14px; color: #d9dfee; } #card .button { margin-top: 14px; }
+#card code { display: block; margin-bottom: 8px; padding: 11px 16px; background: #0f1629; font: 15px/1.5 Consolas, ui-monospace, monospace; overflow-wrap: anywhere; } #card code[hidden] { display: none; } #bad { color: #ff9aa4; } #good { color: #8ee6b6; }
+#log { position: fixed; z-index: 3; left: 24px; right: 24px; top: 84px; text-align: center; font-weight: 600; font-size: 19px; opacity: 0; pointer-events: none; overflow-wrap: anywhere; } #log.good { color: #a9c0ff; } #log.bad { color: #ff8b96; }
+#target { position: fixed; z-index: 3; left: 24px; right: 24px; bottom: 22px; text-align: center; font: 17px Consolas, ui-monospace, monospace; color: #fff; pointer-events: none; overflow-wrap: anywhere; }
+#panel { position: fixed; z-index: 3; left: var(--edge); top: 92px; bottom: 28px; width: min(400px, 36vw); display: flex; flex-direction: column; justify-content: center; gap: 18px; pointer-events: none; } #panel > * { pointer-events: auto; }
+#code { list-style: none; counter-reset: n; margin: 0; padding: 12px 0; background: rgb(12 17 32 / .88); font: 16px/1.65 Consolas, ui-monospace, monospace; overflow: auto; min-height: 0; scrollbar-width: thin; }
+#code li { counter-increment: n; display: flex; padding: 0 16px; } #code li::before { content: counter(n); width: 2em; color: #75809e; } #code span { flex: 1; } #code b { color: #a9c0ff; font-weight: 400; } #code .now { background: #2747b8; } #code .now b { color: #fff; } #code .fail { background: #8f1f30; } #code .fail b { color: #fff; }
+#dials { display: flex; gap: 10px; flex-wrap: wrap; } #dials div { display: grid; grid-template-columns: 38px 34px 38px; align-items: center; background: rgb(18 25 45 / .92); } #dials div > span { grid-column: 1 / -1; padding: 7px 0 0; text-align: center; font-size: 13px; color: var(--soft); } #dials .chosen { background: #23366f; }
+#dials button { height: 42px; border: 0; background: none; color: #fff; font-size: 22px; cursor: pointer; } #dials button:hover { background: rgb(255 255 255 / .12); } #dials output { text-align: center; font: 600 24px Archivo, sans-serif; }
+#say { min-height: 3.2em; color: #fff; font-size: 16px; }
+@media (max-width: 860px) {
+  .game header { padding: 12px 16px; gap: 12px; } .game .brand img { width: 44px; height: auto; } .stat { font-size: 12px; } .stat b { font-size: 15px; margin-left: 3px; } .plain { font-size: 12px; } #lives i { width: 15px; height: 11px; }
+  #panel { left: 16px; right: 16px; width: auto; top: 47svh; bottom: 12px; justify-content: flex-start; gap: 10px; } #code { font-size: 14px; line-height: 1.5; flex: 1; padding: 6px 0; } #say { font-size: 14px; line-height: 1.4; min-height: 2.8em; } #dials { gap: 6px; } #dials div { flex: 1; grid-template-columns: 1fr 28px 1fr; } #panel .button { margin-bottom: 0; } #panel .button span { padding: 13px 26px; }
+  .combo { font-size: 0; } .stat { font-size: 11px; } .stat.combo { font-size: 0; } .game header .bar { gap: 10px; }
+}

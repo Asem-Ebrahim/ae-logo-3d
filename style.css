@@ -1,0 +1,55 @@
+@font-face { font-family: Archivo; src: url(archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root { --ground: #05070d; --ink: #fff; --soft: #b9c1d6; --blue: #4f7cff; --deep: #2747b8; --edge: clamp(20px, 5vw, 72px); --cut: 14px; }
+* { box-sizing: border-box; }
+html { background: var(--ground); color: var(--ink); scroll-behavior: smooth; scrollbar-color: #33406e var(--ground); }
+body { margin: 0; font: 400 17px/1.6 Archivo, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--blue); color: #fff; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+header { position: fixed; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 18px var(--edge); background: linear-gradient(var(--ground), transparent); }
+.brand img { display: block; }
+nav { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 34px); }
+nav a:not(.button) { color: var(--ink); text-decoration: none; font-size: 15px; padding: 10px 0; }
+nav a:not(.button):hover { color: #a9c0ff; }
+main { position: relative; z-index: 2; pointer-events: none; }
+main a, main button { pointer-events: auto; }
+section { position: relative; min-height: 100svh; padding: 0 var(--edge); display: flex; align-items: center; }
+h1, h2 { margin: 0; font-weight: 600; font-stretch: 112%; letter-spacing: -.022em; text-wrap: balance; }
+h1 { font-size: clamp(34px, 4.3vw, 66px); line-height: 1.06; max-width: 15em; }
+h2 { font-size: clamp(30px, 3.3vw, 50px); line-height: 1.1; }
+p { margin: 0; color: var(--soft); text-wrap: pretty; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); gap: 32px clamp(32px, 6vw, 110px); align-content: end; align-items: end; padding-bottom: clamp(36px, 7vh, 76px); }
+.aside p { margin-bottom: 20px; color: #d9dfee; }
+.hint { position: absolute; left: 0; right: 0; top: 82px; text-align: center; font-size: 14px; opacity: .85; }
+.copy { max-width: 31rem; }
+.copy.right { margin-left: auto; }
+.copy h2 + p { margin: 20px 0 30px; }
+.tall { min-height: 260vh; align-items: flex-start; padding-top: 34vh; }
+.tall .copy { position: sticky; top: 34vh; }
+#code { min-height: 110svh; }
+.status { min-height: 1.6em; margin-top: 16px; color: #fff; }
+/* Buttons share the logo's 60 degree cut. The span carries the shape so the focus ring is never clipped. */
+.button { display: inline-block; margin: 0 6px 10px 0; padding: 0; border: 0; background: none; color: #0a0f1e; font: 600 16px/1 Archivo, sans-serif; text-decoration: none; cursor: pointer; }
+.button span { display: block; padding: 16px 30px; background: #fff; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% 100%, var(--cut) 100%); transition: background .25s, color .25s; }
+.button:hover span { background: #c9d7ff; }
+.button.blue { color: #fff; } .button.blue span { background: var(--deep); } .button.blue:hover span { background: #3559dc; }
+.button:disabled { cursor: default; } .button:disabled span { background: #243056; color: #aeb9d6; }
+.button.small { margin: 0; font-size: 15px; } .button.small span { padding: 12px 24px; }
+:focus-visible { outline: 2px solid #a9c0ff; outline-offset: 4px; }
+.fallback { display: none; }
+/* Copy waits for the opening shot, and only when the script is running. */
+.wait h1, .wait .aside, .wait .hint, .wait header { opacity: 0; transform: translateY(14px); }
+h1, .aside, .hint, header { transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1); }
+.aside { transition-delay: .12s; } .hint { transition-delay: .5s; }
+.flat #scene, .flat .hint, .flat #fire { display: none; }
+.flat .fallback { display: block; grid-column: 1 / -1; width: min(70%, 620px); margin: 0 auto 6vh; }
+.flat .tall { min-height: 100svh; } .flat .tall .copy { position: static; }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 22px; }
+  section:not(.hero):not(.tall) { align-items: flex-end; padding-bottom: 12vh; }
+  .tall { padding-top: 56vh; } .tall .copy { top: 56vh; }
+  .copy.right { margin-left: 0; }
+  nav a:not(.button) { font-size: 14px; }
+  .hint { top: 78px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button span, h1, .aside, .hint, header { transition: none; } }
+.copy b { color: #fff; font-weight: 600; }

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asem Ebrahim, full-stack developer</title>
+<meta name="description" content="Full-stack developer with a background in offensive security.">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header>
+  <a class="brand" href="#top" aria-label="Asem Ebrahim, back to top"><img src="mark.svg" alt="" width="59" height="26"></a>
+  <nav aria-label="Main">
+    <a href="#build">Build</a>
+    <a href="#attack">Attack</a>
+    <a href="#play">Games</a>
+    <a class="button small" href="https://github.com/Asem-Ebrahim"><span>GitHub</span></a>
+  </nav>
+</header>
+<main>
+  <section id="top" class="hero" data-stop="hero">
+    <img class="fallback" src="mark.svg" alt="AE logo">
+    <h1>I build software knowing how it gets broken into</h1>
+    <div class="aside">
+      <p>I'm Asem Ebrahim, a full-stack developer with a background in offensive security.</p>
+      <a class="button" href="#build"><span>Watch it assemble</span></a>
+      <a class="button blue" href="#play"><span>Play the games</span></a>
+    </div>
+    <p class="hint">Click the logo, or drag it</p>
+  </section>
+  <section id="build" class="tall" data-stop="build">
+    <div class="copy">
+      <h2>A system is only as strong as the way its parts fit</h2>
+      <p>Interface, application, data and servers. I build each one and I join them together. Keep scrolling and the pieces lock into place.</p>
+    </div>
+  </section>
+  <section id="attack" data-stop="attack">
+    <div class="copy right">
+      <h2>Before anyone else attacks it, I do</h2>
+      <p>I test sign-in, permissions, inputs and server settings the way an attacker would, then close what I find.</p>
+      <button class="button blue" id="fire" type="button"><span>Launch an attack</span></button>
+      <p class="status" role="status" id="status"></p>
+    </div>
+  </section>
+  <section id="play" data-stop="play">
+    <div class="copy">
+      <h2>Now you try</h2>
+      <p>Two games about how attacks and code really work. <b>Firewall:</b> read each request and block the attacks before they land. <b>Vault:</b> read assembly code and work out the digits that open the door.</p>
+      <a class="button" href="firewall.html"><span>Play Firewall</span></a>
+      <a class="button blue" href="vault.html"><span>Play Vault</span></a>
+    </div>
+  </section>
+  <section id="code" data-stop="code">
+    <div class="copy">
+      <h2>See what I'm working on</h2>
+      <p>My tools and experiments are on GitHub.</p>
+      <a class="button" href="https://github.com/Asem-Ebrahim"><span>Open GitHub</span></a>
+    </div>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
