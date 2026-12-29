@@ -1,10 +1,10 @@
 # AE Logo 3D
 
-My logo as a brushed steel object in the browser, with two 3D games about security.
+I turned my logo into a piece of brushed steel you can throw around in the browser. Then I added two 3D games about security.
 
 **Open it: [asem-ebrahim.github.io/ae-logo-3d](https://asem-ebrahim.github.io/ae-logo-3d/)**
 
-This repository holds the built site. The JavaScript is minified.
+This repo only has the built site, so the JavaScript is minified.
 
 ## What happens on the page
 
@@ -16,19 +16,19 @@ This repository holds the built site. The JavaScript is minified.
 
 ## Firewall
 
-Requests fly at your server. Read each one, destroy the attacks and let real visitors through. Six waves cover SQL injection, cross-site scripting, path traversal, command injection, server-side request forgery and a final mix. Some safe requests look suspicious on purpose, such as `name=O'Brien`.
+Requests fly at your server. You read each one, shoot the attacks and let real visitors through. There are six waves: SQL injection, cross-site scripting, path traversal, command injection, server-side request forgery, then a mix of everything. I made some safe requests look bad on purpose, like `name=O'Brien`.
 
-Play with a mouse, a touch screen, or the arrow keys and Space.
+You can play with a mouse, a touch screen, or the arrow keys and Space.
 
-The attacks are textbook strings drawn on screen. The game never sends them anywhere.
+The attacks are textbook strings drawn on the screen. Nothing gets sent anywhere.
 
 ## Vault
 
-A small program checks the dials on a vault door. Read its assembly code, work out which digits it accepts, then run it and watch each line execute. There are five locks, and the numbers change every time. Tests confirm that each lock has exactly one answer.
+A small program checks the dials on a vault door. You read its assembly, work out which digits it wants, then run it and watch it go line by line. There are five locks and the numbers change every time. Each lock has exactly one answer, and I have tests that check that.
 
 ## How it works
 
-The shape comes from one small set of 2D coordinates, extruded into 3D with Three.js. The metal reflects a hidden room of light panels, so no image files are used for lighting. The floor is a mirrored second render that blurs with distance. Bloom, vignette and film grain are custom shader passes. GSAP drives the movement.
+The whole shape is one small set of 2D coordinates that I extrude into 3D with Three.js. The metal is reflecting a hidden room full of light panels, so there are no image files for the lighting. The floor is the scene rendered a second time, mirrored, and it gets blurrier with distance. Bloom, vignette and film grain are my own shader passes, and GSAP does the movement.
 
 ## Performance and accessibility
 
@@ -39,7 +39,7 @@ The shape comes from one small set of 2D coordinates, extruded into 3D with Thre
 
 ## Privacy
 
-The site has no tracking, no cookies and no forms. Best scores and the sound setting stay in your browser. The font and scripts are served with the page, so it makes no third-party requests.
+There's no tracking, no cookies and no forms. Your best scores and the sound setting stay in your browser. The font and scripts come with the page, so nothing is loaded from other sites.
 
 ## Built with
 
